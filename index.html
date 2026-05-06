@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Barber Dashboard - Panel de Control</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h2 class="mb-4">Panel de Control</h2>
+
+        <div class="row mb-4" id="resumenCards">
+            <div class="col-md-3 mb-3">
+                <div class="card text-bg-primary">
+                    <div class="card-body">
+                        <h6 class="card-title">Clientes</h6>
+                        <p class="display-6 mb-0" id="totalClientes">-</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card text-bg-success">
+                    <div class="card-body">
+                        <h6 class="card-title">Barberos</h6>
+                        <p class="display-6 mb-0" id="totalBarberos">-</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card text-bg-warning">
+                    <div class="card-body">
+                        <h6 class="card-title">Servicios</h6>
+                        <p class="display-6 mb-0" id="totalServicios">-</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card text-bg-info">
+                    <div class="card-body">
+                        <h6 class="card-title">Citas</h6>
+                        <p class="display-6 mb-0" id="totalCitas">-</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-4 mb-3">
+                <div class="card text-bg-secondary">
+                    <div class="card-body">
+                        <h6 class="card-title">Citas pendientes</h6>
+                        <p class="display-6 mb-0" id="citasPendientes">-</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card text-bg-dark">
+                    <div class="card-body">
+                        <h6 class="card-title">Citas completadas</h6>
+                        <p class="display-6 mb-0" id="citasCompletadas">-</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card border-success">
+                    <div class="card-body">
+                        <h6 class="card-title text-success">Ingreso total (S/.)</h6>
+                        <p class="display-6 mb-0 text-success" id="ingresoTotal">-</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-7 mb-3">
+                <div class="card">
+                    <div class="card-header"><strong>Citas por estado</strong></div>
+                    <div class="card-body">
+                        <canvas id="chartEstados"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-5 mb-3">
+                <div class="card">
+                    <div class="card-header"><strong>Servicios más solicitados</strong></div>
+                    <div class="card-body">
+                        <canvas id="chartServicios"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-5">
+            <div class="card-header"><strong>Ranking de barberos</strong></div>
+            <div class="card-body">
+                <table class="table table-bordered table-hover" id="tablaBarberos">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>#</th>
+                            <th>Barbero</th>
+                            <th>Disponible</th>
+                            <th>Total citas</th>
+                            <th>Completadas</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="config.js"></script>
+    <script src="navbar.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
