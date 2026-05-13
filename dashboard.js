@@ -1,5 +1,9 @@
+let chartEstados = null;
+let chartServicios = null;
+
 document.addEventListener('DOMContentLoaded', () => {
     cargarDashboard();
+    setInterval(cargarDashboard, 30000);
 });
 
 function cargarDashboard() {
@@ -14,6 +18,7 @@ function cargarDashboard() {
         renderChartEstados(estados.data);
         renderChartServicios(servicios.data);
         renderTablaBarberos(barberos.data);
+        actualizarTimestamp();
     })
     .catch(error => {
         console.error('Error cargando dashboard:', error);
@@ -24,6 +29,11 @@ function cargarDashboard() {
             confirmButtonText: 'Aceptar'
         });
     });
+}
+
+function actualizarTimestamp() {
+    const el = document.getElementById('ultima-actualizacion');
+    if (el) el.textContent = 'Actualizado: ' + new Date().toLocaleTimeString('es-PE');
 }
 
 function renderResumen(r) {
@@ -37,8 +47,12 @@ function renderResumen(r) {
 }
 
 function renderChartEstados(data) {
+    if (chartEstados) {
+        chartEstados.destroy();
+        chartEstados = null;
+    }
     const ctx = document.getElementById('chartEstados').getContext('2d');
-    new Chart(ctx, {
+    chartEstados = new Chart(ctx, {
         type: 'bar',
         data: {
             labels: data.map(e => e.estado),
@@ -56,9 +70,13 @@ function renderChartEstados(data) {
 }
 
 function renderChartServicios(data) {
+    if (chartServicios) {
+        chartServicios.destroy();
+        chartServicios = null;
+    }
     const top = data.slice(0, 6);
     const ctx = document.getElementById('chartServicios').getContext('2d');
-    new Chart(ctx, {
+    chartServicios = new Chart(ctx, {
         type: 'doughnut',
         data: {
             labels: top.map(s => s.nombre),
